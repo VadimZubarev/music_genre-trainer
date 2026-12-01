@@ -1,9 +1,12 @@
 from fastapi import FastAPI
+from app.core.config import settings
+
 
 app = FastAPI(
-    title="Music Genre Trainer",
+    title=settings.app_name,
+    version=settings.app_version,
+    debug=settings.debug,
     description="API for organizing music by genres, artists and tracks",
-    version="1.0.0",
 )
 
 @app.get("/health")
